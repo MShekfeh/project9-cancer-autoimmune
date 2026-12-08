@@ -110,3 +110,20 @@ Declared readings: if E5b is large and positive and well above the random-set ba
 composition is a sufficient explanation for the broad RA concordance (not proof it is
 the cause). If E5c is also large, part of the Project 8 hyper arm may be composition,
 which Project 8 flagged as untested. E5 does not replace the EpiDISH-adjusted S4 tests.
+
+### 2026-12-08 (later) -- E5 grouping finalized after inspecting GSE35069 labels
+GSE35069 has 60 samples, 6 donors each of: Whole blood, PBMC, Granulocytes, CD4+ T cells,
+CD8+ T cells, CD14+ Monocytes, CD19+ B cells, CD56+ NK cells, Neutrophils, Eosinophils.
+All donors are male. Whole blood and PBMC are mixtures and are excluded.
+Primary E5 grouping (as written above): myeloid = Granulocytes + CD14+ Monocytes;
+lymphoid = CD4+ T, CD8+ T, CD56+ NK, CD19+ B.
+Sensitivity grouping (added now, labelled sensitivity): myeloid = Neutrophils + Eosinophils
++ CD14+ Monocytes. The Granulocytes fraction is a mixture of neutrophils and eosinophils, so
+it is not combined with them.
+NaN handling: per-cell-type means use nanmean over the 6 donors; probes with NaN in D,
+in the RA effect or in the lupus effect are excluded and counted.
+Baseline sets: 1,000 random sets drawn (seed 42) from probes that are non-NaN in every
+quantity used; set size equals the number of signature probes actually used.
+Lupus effect for baseline sets is recomputed from GSE82218 as mean(SLE + SLE+LN) minus
+mean(NC). The signature's own lupus delta beta comes from Project 8's file; the agreement
+between the two is printed.
