@@ -85,4 +85,28 @@ E4. Power check for GSE148663: add a synthetic shift to the case samples at the
 Seed 42, 10,000 permutations, scripts numbered in run order, results saved as JSON.
 
 ## Deviations
-(none yet)
+### 2026-12-08 -- E5 added (exploratory), AFTER seeing the primary results
+Why: in RA, S1 (293/296 hyper probes concordant) and S2 (rho +0.80) were far stronger
+than P1 (p = 0.090). Blood cell composition is a candidate explanation (Li et al. 2014,
+Br J Cancer). This entry was written after P1/P2 were known, so E5 is exploratory:
+no alpha, and it does not change how P1 and P2 are reported.
+
+Reference: GSE35069 (Reinius et al. 2012), sorted leukocyte populations, 450K.
+Grouping (PROVISIONAL until the sample labels are inspected after download):
+  myeloid = granulocytes + CD14+ monocytes
+  lymphoid = CD4+ T, CD8+ T, CD56+ NK, CD19+ B
+Per probe: D = mean over myeloid cell types of the cell-type mean beta
+            minus mean over lymphoid cell types of the cell-type mean beta.
+E5a: among the 296 mask-passing lupus-hyper probes, the fraction with D > 0, next to the
+     same fraction among all probes in the unmasked universe.
+E5b: Spearman correlation between the RA effect (cases minus controls, GSE42861) and D
+     over the 402 signature probes. Predicted sign if composition drives it: positive
+     (cancer and inflammatory disease are reported to raise myeloid and lower lymphoid).
+E5c: Spearman correlation between the lupus delta beta (Project 8) and D over the same
+     402 probes.
+Baseline for E5b and E5c: the same statistics over 1,000 random sets of 402 unmasked
+probes (seed 42).
+Declared readings: if E5b is large and positive and well above the random-set baseline,
+composition is a sufficient explanation for the broad RA concordance (not proof it is
+the cause). If E5c is also large, part of the Project 8 hyper arm may be composition,
+which Project 8 flagged as untested. E5 does not replace the EpiDISH-adjusted S4 tests.
