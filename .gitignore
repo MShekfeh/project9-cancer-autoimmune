@@ -1,0 +1,10 @@
+data/
+*.pt
+*.npy
+*.npz
+__pycache__/
+wandb/
+*.ipynb_checkpoints
+.DS_Store
+nohup.out
+*:Zone.Identifier
