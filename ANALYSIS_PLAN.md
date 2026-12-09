@@ -127,3 +127,27 @@ quantity used; set size equals the number of signature probes actually used.
 Lupus effect for baseline sets is recomputed from GSE82218 as mean(SLE + SLE+LN) minus
 mean(NC). The signature's own lupus delta beta comes from Project 8's file; the agreement
 between the two is printed.
+
+### 2026-12-08 (later still) -- E5d added (exploratory), AFTER seeing E5 results
+Why: E5 showed the RA effect and the lupus HYPER arm track the myeloid-lymphoid axis. E5 did
+not test the lupus HYPO arm (the 106 mask-passing probes the primary tests use). E5d is
+exploratory: no alpha, and it does not change how P1 and P2 are reported.
+Direction: D = myeloid minus lymphoid (as in E5). For a hypo probe, D < 0 means higher
+methylation in lymphoid than myeloid reference cells; if lupus samples carry relatively more
+myeloid cells, such a probe reads as lower methylation in bulk. D < 0 is therefore the
+composition-aligned direction for the hypo arm.
+E5d-a: fraction of the 106 hypo probes with D < 0, versus 1,000 random sets of 106 probes
+       drawn (seed 42) from valid unmasked probes.
+E5d-b: the same fraction at locus level. Loci = hypo probes merged when on the same chromosome
+       with a gap <= 2,000 bp between consecutive probes (hg38 CpG_beg from the Project 8
+       manifest); locus D = mean D of its probes; baseline = random sets of n_loci single
+       probes (approximate: random probes are treated as independent loci). The locus count
+       at a 10 kb gap is reported descriptively.
+E5d-c: Spearman(RA effect, D) over the 106 hypo probes versus random sets of 106.
+Both groupings are reported (plan wording and the sensitivity grouping from E5).
+Declared readings: E5d-a/b above the baseline 97.5th percentile = hypo arm aligned with the
+composition direction (part of the signature, and of the primary-test result, could be
+composition). Inside the baseline = no detectable alignment with the myeloid-lymphoid axis,
+consistent with (not proof of) interferon specificity. Below the 2.5th percentile = aligned
+in the opposite direction. E5d-c above the baseline = RA effect at hypo probes tracks
+composition. E5d does not replace the EpiDISH-adjusted S4 tests.
